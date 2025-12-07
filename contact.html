@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Motlonye Projects</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff5e6 0%, #ffffff 50%, #ffe8cc 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Mobile-First Typography */
+        :root {
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                font-size: 13px;
+            }
+        }
+
+        /* Navigation */
+        .nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(255, 140, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff8c00, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #ff8c00;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: clamp(1rem, 2vw, 2.5rem);
+            list-style: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+            font-size: clamp(0.9rem, 1.1vw, 1rem);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff8c00, #ff6b35);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ff8c00;
+        }
+
+        /* Page Hero */
+        .page-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(255, 140, 0, 0.8), rgba(255, 107, 53, 0.85)),
+                        url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1600&h=900&fit=crop') center/cover no-repeat;
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 5% 5rem;
+            text-align: center;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 140, 0, 0.3), transparent);
+        }
+
+        .page-hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .page-hero p {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Sections */
+        .section {
+            padding: clamp(3rem, 5vw, 5rem) 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Contact Container */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: clamp(2rem, 4vw, 4rem);
+            margin-top: 3rem;
+        }
+
+        .contact-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(1.5rem, 2vw, 2rem);
+        }
+
+        .intro-text {
+            margin-bottom: clamp(1.5rem, 2vw, 2rem);
+        }
+
+        .intro-text h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ff8c00, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .intro-text p {
+            font-size: clamp(0.9rem, 1.1vw, 1.15rem);
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Contact Cards */
+        .contact-card {
+            background: white;
+            padding: clamp(1.5rem, 2.5vw, 2.5rem);
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(255, 140, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #ff8c00, #ff6b35);
+            transform: scaleY(0);
+            transition: transform 0.4s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 50px rgba(255, 140, 0, 0.25);
+        }
+
+        .contact-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .contact-icon {
+            font-size: clamp(2.5rem, 3vw, 3rem);
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.4s ease;
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .contact-card h3 {
+            font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+            color: #ff8c00;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p {
+            color: #666;
+            font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .contact-card a {
+            color: #ff8c00;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+        }
+
+        .contact-card a:hover {
+            color: #ff6b35;
+        }
+
+        /* Contact Form */
+        .contact-form-section {
+            background: white;
+            padding: clamp(2rem, 3vw, 3rem);
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(255, 140, 0, 0.1);
+        }
+
+        .form-header {
+            margin-bottom: clamp(1.5rem, 2vw, 2rem);
+        }
+
+        .form-header h3 {
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            color: #ff8c00;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: clamp(0.9rem, 1.1vw, 1rem);
+        }
+
+        .form-group {
+            margin-bottom: clamp(1rem, 1.5vw, 1.5rem);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+            font-size: clamp(0.9rem, 1.1vw, 1rem);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: clamp(0.8rem, 1vw, 1rem);
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            font-size: clamp(0.9rem, 1.1vw, 1rem);
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff8c00;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: clamp(1rem, 1.2vw, 1.2rem);
+            background: linear-gradient(135deg, #ff8c00, #ff6b35);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: clamp(1rem, 1.1vw, 1.1rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 140, 0, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 140, 0, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Hours Section */
+        .hours-section {
+            background: white;
+            padding: clamp(2rem, 3vw, 3rem);
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(255, 140, 0, 0.1);
+            margin-top: clamp(2rem, 3vw, 3rem);
+        }
+
+        .hours-section h3 {
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            color: #ff8c00;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: clamp(1rem, 2vw, 2rem);
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: clamp(0.8rem, 1vw, 1rem);
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.05), rgba(255, 235, 205, 0.1));
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            flex-wrap: wrap;
+        }
+
+        .hours-item:hover {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.1), rgba(255, 235, 205, 0.2));
+            transform: translateX(5px);
+        }
+
+        .hours-day {
+            font-weight: 600;
+            color: #333;
+            font-size: clamp(0.9rem, 1.1vw, 1rem);
+        }
+
+        .hours-time {
+            color: #ff8c00;
+            font-size: clamp(0.9rem, 1.1vw, 1rem);
+        }
+
+        /* Social Section */
+        .social-section {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.05), rgba(255, 235, 205, 0.3));
+            border-radius: 20px;
+            padding: clamp(2rem, 4vw, 4rem);
+            margin-top: clamp(3rem, 5vw, 5rem);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ff8c00, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            color: #666;
+            margin-bottom: clamp(1.5rem, 2vw, 2rem);
+            font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+            padding: 0 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: clamp(1rem, 2vw, 2rem);
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: clamp(60px, 80px, 80px);
+            height: clamp(60px, 80px, 80px);
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.5rem, 2vw, 2rem);
+            text-decoration: none;
+            color: #ff8c00;
+            box-shadow: 0 5px 20px rgba(255, 140, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.4);
+            background: linear-gradient(135deg, #ff8c00, #ff6b35);
+            color: white;
+        }
+
+        /* Map Section */
+        .map-section {
+            margin-top: clamp(3rem, 5vw, 5rem);
+            text-align: center;
+        }
+
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(255, 140, 0, 0.2);
+            height: clamp(300px, 450px, 450px);
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.1), rgba(255, 235, 205, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            padding: clamp(1.5rem, 3vw, 3rem);
+        }
+
+        .map-placeholder-icon {
+            font-size: clamp(3rem, 5vw, 5rem);
+            margin-bottom: 1rem;
+            color: #ff8c00;
+        }
+
+        .map-placeholder h4 {
+            font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+            color: #ff8c00;
+            margin-bottom: 0.5rem;
+        }
+
+        .map-placeholder p {
+            color: #666;
+            font-size: clamp(0.9rem, 1.1vw, 1rem);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: clamp(3rem, 5vw, 5rem);
+        }
+
+        footer p {
+            font-size: clamp(0.9rem, 1.1vw, 1rem);
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-links a {
+                width: 100%;
+                text-align: center;
+                padding: 1rem;
+                font-size: 1.1rem;
+            }
+
+            .page-hero {
+                min-height: 40vh;
+                padding-top: 8rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-card {
+                min-height: 180px;
+            }
+
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+
+            .social-link {
+                width: 70px;
+                height: 70px;
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .page-hero p {
+                font-size: 1rem;
+            }
+
+            .contact-card {
+                padding: 1.5rem;
+                min-height: 160px;
+            }
+
+            .contact-form-section {
+                padding: 1.5rem;
+            }
+
+            .social-links {
+                gap: 0.8rem;
+            }
+
+            .social-link {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .map-placeholder {
+                padding: 1.5rem;
+            }
+
+            .map-placeholder-icon {
+                font-size: 3rem;
+            }
+
+            .hours-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+
+        /* High DPI Screens */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .page-hero {
+                background-attachment: fixed;
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #1a1a1a;
+                color: #f0f0f0;
+            }
+
+            .nav {
+                background: rgba(26, 26, 26, 0.98);
+            }
+
+            .nav-links a {
+                color: #f0f0f0;
+            }
+
+            .contact-card,
+            .contact-form-section,
+            .hours-section {
+                background: #2a2a2a;
+                color: #f0f0f0;
+            }
+
+            .intro-text p,
+            .contact-card p,
+            .form-header p,
+            .hours-day,
+            .hours-time,
+            .section-subtitle,
+            .map-placeholder p {
+                color: #ccc;
+            }
+
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                background: #333;
+                color: #f0f0f0;
+                border-color: #444;
+            }
+
+            .form-group label {
+                color: #f0f0f0;
+            }
+
+            .social-link {
+                background: #2a2a2a;
+                color: #ff8c00;
+            }
+
+            .social-link:hover {
+                background: linear-gradient(135deg, #ff8c00, #ff6b35);
+                color: white;
+            }
+
+            .social-section {
+                background: linear-gradient(135deg, rgba(255, 140, 0, 0.1), rgba(255, 107, 53, 0.15));
+            }
+
+            .hours-item {
+                background: linear-gradient(135deg, rgba(255, 140, 0, 0.1), rgba(255, 107, 53, 0.15));
+            }
+
+            .hours-item:hover {
+                background: linear-gradient(135deg, rgba(255, 140, 0, 0.2), rgba(255, 107, 53, 0.25));
+            }
+
+            .map-container {
+                background: linear-gradient(135deg, rgba(255, 140, 0, 0.15), rgba(255, 107, 53, 0.2));
+            }
+        }
+
+        /* Touch Device Optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .contact-card:hover,
+            .hours-item:hover,
+            .social-link:hover {
+                transform: none;
+            }
+
+            .submit-btn:active,
+            .contact-card:active,
+            .social-link:active {
+                transform: scale(0.98);
+            }
+
+            .nav-links a:hover::after {
+                width: 0;
+            }
+
+            .nav-links a.active::after {
+                width: 100%;
+            }
+
+            .contact-card:hover::before,
+            .contact-card:hover .contact-icon {
+                transform: none;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; opacity: 0; }
+        .delay-2 { animation-delay: 0.4s; opacity: 0; }
+        .delay-3 { animation-delay: 0.6s; opacity: 0; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Motlonye Projects</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-content fade-in">
+            <h1>Get in Touch</h1>
+            <p>We're here to help bring your project to life</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <!-- Contact Container -->
+        <div class="contact-container">
+            <!-- Contact Info Section -->
+            <div class="contact-info-section">
+                <div class="intro-text fade-in">
+                    <h2>Let's Connect</h2>
+                    <p>Whether you need construction services, catering for your event, supply solutions, or professional cleaning, we're ready to help. Reach out to us through any of the methods below, and our team will respond promptly.</p>
+                </div>
+
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">📞</div>
+                    <h3>Phone & Fax</h3>
+                    <p>Give us a call for immediate assistance</p>
+                    <p>Mobile: <a href="tel:0733126388">073 312 6388</a></p>
+                    <p>Fax: 053 313 1656</p>
+                </div>
+
+                <div class="contact-card fade-in delay-1">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>Send us a message anytime</p>
+                    <a href="mailto:mootonye1@gmail.com">mootonye1@gmail.com</a>
+                </div>
+
+                <div class="contact-card fade-in delay-2">
+                    <div class="contact-icon">📍</div>
+                    <h3>Location</h3>
+                    <p>Visit our office</p>
+                    <p>01 Water Street, Postmasburg<br>8420, Northern Cape</p>
+                </div>
+
+                <div class="contact-card fade-in delay-3">
+                    <div class="contact-icon">⏰</div>
+                    <h3>Business Hours</h3>
+                    <p>Monday - Friday: 8:00 AM - 5:00 PM</p>
+                    <p>Saturday: 9:00 AM - 1:00 PM</p>
+                    <p>Sunday: By appointment only</p>
+                </div>
+            </div>
+
+            <!-- Contact Form Section -->
+            <div class="contact-form-section fade-in">
+                <div class="form-header">
+                    <h3>Send Us a Message</h3>
+                    <p>Fill out the form below and we'll get back to you shortly</p>
+                </div>
+
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">Company/Organization (Optional)</label>
+                        <input type="text" id="company" name="company" placeholder="Your company name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service">Service Interested In *</label>
+                        <select id="service" name="service" required>
+                            <option value="">Select a service</option>
+                            <option value="construction">Building Construction</option>
+                            <option value="catering">Catering Services</option>
+                            <option value="events">Events Decor & Planning</option>
+                            <option value="concrete">Decorative Concrete Tiles</option>
+                            <option value="supply">General Supply Services</option>
+                            <option value="cleaning">Cleaning Services</option>
+                            <option value="multiple">Multiple Services</option>
+                            <option value="other">Other Inquiry</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required placeholder="Tell us about your project or requirements..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attachment">Attach Documents (Optional)</label>
+                        <input type="file" id="attachment" name="attachment" accept=".pdf,.doc,.docx,.jpg,.png">
+                        <small style="color: #666; display: block; margin-top: 0.5rem;">
+                            You can attach BEE certificate, tax clearance, or project details
+                        </small>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Hours Section -->
+        <div class="hours-section fade-in">
+            <h3>Operating Hours by Service</h3>
+            <div class="hours-grid">
+                <div class="hours-item">
+                    <span class="hours-day">🏗️ Construction</span>
+                    <span class="hours-time">Mon-Sat, 7AM-6PM</span>
+                </div>
+                <div class="hours-item">
+                    <span class="hours-day">🍽️ Catering</span>
+                    <span class="hours-time">Available 7 Days</span>
+                </div>
+                <div class="hours-item">
+                    <span class="hours-day">✨ Events</span>
+                    <span class="hours-time">Flexible Scheduling</span>
+                </div>
+                <div class="hours-item">
+                    <span class="hours-day">📦 Supply</span>
+                    <span class="hours-time">Mon-Fri, 8AM-5PM</span>
+                </div>
+                <div class="hours-item">
+                    <span class="hours-day">🧹 Cleaning</span>
+                    <span class="hours-time">Flexible Scheduling</span>
+                </div>
+                <div class="hours-item">
+                    <span class="hours-day">🏠 Concrete</span>
+                    <span class="hours-time">Mon-Sat, 8AM-5PM</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Section -->
+        <div class="social-section fade-in">
+            <h2 class="section-title">Connect With Us</h2>
+            <p class="section-subtitle">Stay connected and see our latest projects</p>
+            <div class="social-links">
+                <a href="#" class="social-link" title="Facebook">📘</a>
+                <a href="#" class="social-link" title="Instagram">📷</a>
+                <a href="#" class="social-link" title="LinkedIn">💼</a>
+                <a href="tel:0733126388" class="social-link" title="Call Us">📞</a>
+                <a href="mailto:mootonye1@gmail.com" class="social-link" title="Email">✉️</a>
+            </div>
+        </div>
+
+        <!-- Map Section -->
+        <div class="map-section fade-in">
+            <h2 class="section-title">Find Us</h2>
+            <p class="section-subtitle">Located in Postmasburg, serving communities throughout Northern Cape</p>
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <div class="map-placeholder-icon">🗺️</div>
+                    <h4>01 Water Street, Postmasburg</h4>
+                    <p>8420, Northern Cape, South Africa</p>
+                    <p>Serving communities throughout Northern Cape</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Information -->
+        <div class="hours-section fade-in" style="margin-top: 3rem;">
+            <h3>Company Information</h3>
+            <div class="hours-grid">
+                <div class="hours-item">
+                    <span class="hours-day">🏢 Company Name</span>
+                    <span class="hours-time">Motlonye Projects (Pty) Ltd</span>
+                </div>
+                <div class="hours-item">
+                    <span class="hours-day">📋 Registration</span>
+                    <span class="hours-time">2017/383250/07</span>
+                </div>
+                <div class="hours-item">
+                    <span class="hours-day">📊 Tax Number</span>
+                    <span class="hours-time">9684112171</span>
+                </div>
+                <div class="hours-item">
+                    <span class="hours-day">⭐ BEE Status</span>
+                    <span class="hours-time">Active</span>
+                </div>
+                <div class="hours-item">
+                    <span class="hours-day">👩‍💼 Director</span>
+                    <span class="hours-time">Rebecca Keatlegile Motlonye</span>
+                </div>
+                <div class="hours-item">
+                    <span class="hours-day">📅 Established</span>
+                    <span class="hours-time">28 August 2017</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Motlonye Projects (Pty) Ltd. All rights reserved. | Registration: 2017/383250/07 | BBBEE Status: Active<br>
+        Building Excellence, Delivering Quality in Northern Cape and beyond</p>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close mobile menu when clicking on links
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.textContent = '☰';
+            });
+        });
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple form validation
+            if (name && email && service && message) {
+                // In a real application, you would send this data to a server
+                // For now, we'll just show a success message
+                alert(`Thank you, ${name}! Your message has been sent.\n\nWe will respond to ${email} regarding ${service} service.\n\nThank you for contacting Motlonye Projects.`);
+                this.reset();
+            } else {
+                alert('Please fill in all required fields (marked with *).');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with fade-in class
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Touch device detection for hover effects
+        const isTouchDevice = () => {
+            return (('ontouchstart' in window) ||
+                    (navigator.maxTouchPoints > 0) ||
+                    (navigator.msMaxTouchPoints > 0));
+        };
+
+        if (isTouchDevice()) {
+            document.body.classList.add('touch-device');
+        }
+
+        // Make phone numbers clickable
+        const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+        phoneLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (!isTouchDevice()) {
+                    e.preventDefault();
+                    alert(`For desktop users: Please call ${this.textContent}`);
+                }
+            });
+        });
+
+        // Form input validation
+        const formInputs = document.querySelectorAll('#contactForm input, #contactForm textarea, #contactForm select');
+        formInputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.required && !this.value) {
+                    this.style.borderColor = '#ff6b6b';
+                } else {
+                    this.style.borderColor = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
